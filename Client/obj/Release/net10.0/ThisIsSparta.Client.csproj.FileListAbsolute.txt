@@ -1,0 +1,15 @@
+D:\Games\SPT\ModSource\ThisIsSparta\Client\bin\Release\net10.0\ThisIsSparta.Client.deps.json
+D:\Games\SPT\ModSource\ThisIsSparta\Client\bin\Release\net10.0\ThisIsSparta.Client.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Client\bin\Release\net10.0\ThisIsSparta.Client.pdb
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.csproj.AssemblyReference.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.AssemblyInfoInputs.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.AssemblyInfo.cs
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.csproj.CoreCompileInputs.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\refint\ThisIsSparta.Client.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ThisIsSparta.Client.pdb
+D:\Games\SPT\ModSource\ThisIsSparta\Client\obj\Release\net10.0\ref\ThisIsSparta.Client.dll
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Client\ThisIsSparta.Client.deps.json
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Client\ThisIsSparta.Client.dll
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Client\ThisIsSparta.Client.pdb

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ThisIsSparta.Server</AssemblyName>
+    <RootNamespace>ThisIsSparta.Server</RootNamespace>
+    <Version>1.0.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateStaticWebAssetsManifest>false</GenerateStaticWebAssetsManifest>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <SptRoot>..\..\..\SPT_Runtime\</SptRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="$(SptRoot)SPTarkov.Server.Core.dll" Private="false" />
+    <Reference Include="$(SptRoot)SPTarkov.Common.dll" Private="false" />
+    <Reference Include="$(SptRoot)SPTarkov.DI.dll" Private="false" />
+    <Reference Include="$(SptRoot)SPTarkov.Server.Web.dll" Private="false" />
+    <Reference Include="$(SptRoot)MudBlazor.dll" Private="false" />
+    <Reference Include="$(SptRoot)SemanticVersioning.dll" Private="false" />
+  </ItemGroup>
+</Project>

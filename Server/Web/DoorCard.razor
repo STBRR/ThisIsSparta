@@ -1,0 +1,46 @@
+@namespace ThisIsSparta.Server.Web
+
+<MudPaper Class="pa-4" Elevation="1">
+    <MudText Typo="Typo.h6">@Title</MudText>
+    <MudSwitch T="bool" Value="Door.Enabled" ValueChanged="v => Set(() => Door.Enabled = v)" Color="Color.Primary" Class="mb-3"
+               Label="@(Door.Enabled ? "Enabled" : "Disabled (normal game kick)")" />
+
+    <NumberField T="int" Label="Fewest hits to open" Help="Each door picks a random number between fewest and most"
+                 Min="1" Max="20" Step="1" Value="Door.HitsToOpenMin"
+                 ValueChanged="v => Set(() => { Door.HitsToOpenMin = v; Door.HitsToOpenMax = Math.Max(v, Door.HitsToOpenMax); })" />
+    <NumberField T="int" Label="Most hits to open" Help="Misses don't count towards this"
+                 Min="1" Max="20" Step="1" Value="Door.HitsToOpenMax"
+                 ValueChanged="v => Set(() => { Door.HitsToOpenMax = v; Door.HitsToOpenMin = Math.Min(v, Door.HitsToOpenMin); })" />
+    <NumberField T="double" Label="Instant open chance at Strength 0" Help="Chance for any hit to open the door right away" Unit="%"
+                 Min="0" Max="100" Step="5" Value="Door.InstantOpenChancePercent"
+                 ValueChanged="v => Set(() => Door.InstantOpenChancePercent = v)" />
+    <NumberField T="double" Label="Instant open chance at max Strength" Unit="%"
+                 Help="@(StrengthAffectsChance ? "Rises evenly with every Strength level" : "Not used: Strength is switched off for this above")"
+                 Min="0" Max="100" Step="5" Value="Door.InstantOpenChancePercentAtMaxStrength"
+                 ValueChanged="v => Set(() => Door.InstantOpenChancePercentAtMaxStrength = v)" />
+    <NumberField T="double" Label="Circle speed" Help="Higher is harder. The gym goes from 2 to 4"
+                 Min="0.2" Max="20" Step="0.1" Value="Door.CircleSpeed"
+                 ValueChanged="v => Set(() => Door.CircleSpeed = v)" />
+    <NumberField T="double" Label="Success zone size" Help="Smaller is harder. The gym goes from 0.1 to 0.05"
+                 Min="0.005" Max="0.8" Step="0.005" Value="Door.SuccessZoneSize"
+                 ValueChanged="v => Set(() => Door.SuccessZoneSize = v)" />
+    <NumberField T="double" Label="Success zone position" Help="Lower is later in the shrink. The gym goes from 0.45 to 0.1"
+                 Min="0" Max="0.9" Step="0.01" Value="Door.SuccessZonePosition"
+                 ValueChanged="v => Set(() => Door.SuccessZonePosition = v)" />
+    <NumberField T="double" Label="Delay before the circle" Help="Time to get ready after choosing to kick" Unit="s"
+                 Min="0" Max="5" Step="0.1" Value="Door.SecondsBeforeCircleAppears"
+                 ValueChanged="v => Set(() => Door.SecondsBeforeCircleAppears = v)" />
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public DoorSettings Door { get; set; } = default!;
+    [Parameter] public bool StrengthAffectsChance { get; set; }
+    [Parameter] public EventCallback Changed { get; set; }
+
+    private Task Set(Action change)
+    {
+        change();
+        return Changed.InvokeAsync();
+    }
+}

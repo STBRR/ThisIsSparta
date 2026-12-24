@@ -1,0 +1,131 @@
+@page "/thisissparta"
+@namespace ThisIsSparta.Server.Web
+@attribute [Authorize(Policy = "Administrator")]
+@layout BaseMudBlazorLayout
+@inject KickConfigStore Store
+@inject ISnackbar Snackbar
+
+<PageTitle>ThisIsSparta</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="py-6">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4" Wrap="Wrap.Wrap">
+        <div>
+            <MudText Typo="Typo.h4">ThisIsSparta</MudText>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Kick locked doors open with the gym's timing circle</MudText>
+        </div>
+        <MudStack Row="true" Spacing="2">
+            <MudButton Variant="Variant.Outlined" Color="Color.Default" StartIcon="@Icons.Material.Filled.Refresh"
+                       OnClick="Reload" Disabled="_saving">Reload</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Warning" StartIcon="@Icons.Material.Filled.RestartAlt"
+                       OnClick="ResetToDefaults" Disabled="_saving">Defaults</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save"
+                       OnClick="SaveAsync" Disabled="_saving">Save &amp; apply</MudButton>
+        </MudStack>
+    </MudStack>
+
+    @if (_dirty)
+    {
+        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-4">You have unsaved changes.</MudAlert>
+    }
+
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">
+        No restart needed. During a raid, the first kick after saving may still use the old settings.
+    </MudAlert>
+
+    <MudPaper Class="pa-4 mb-4" Elevation="1">
+        <MudSwitch T="bool" Value="_edit.Enabled" ValueChanged="v => Set(() => _edit.Enabled = v)" Color="Color.Primary"
+                   Label="@(_edit.Enabled ? "Enabled" : "Disabled (normal game kicks)")" />
+    </MudPaper>
+
+    <MudPaper Class="pa-4 mb-4" Elevation="1">
+        <MudText Typo="Typo.h6" Class="mb-3">Strength skill</MudText>
+        <MudGrid>
+            <MudItem xs="12" md="6">
+                <MudSwitch T="bool" Value="_edit.Strength.AffectsOpenChance" ValueChanged="v => Set(() => _edit.Strength.AffectsOpenChance = v)"
+                           Color="Color.Primary" Label="Higher Strength raises the instant open chance" />
+                <MudSwitch T="bool" Value="_edit.Strength.AffectsCircleSpeed" ValueChanged="v => Set(() => _edit.Strength.AffectsCircleSpeed = v)"
+                           Color="Color.Primary" Label="Higher Strength slows the circle" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <NumberField T="double" Label="Circle slowdown at max Strength" Help="Rises evenly with every Strength level" Unit="%"
+                             Min="0" Max="90" Step="5" Value="_edit.Strength.CircleSlowdownPercentAtMaxStrength"
+                             ValueChanged="v => Set(() => _edit.Strength.CircleSlowdownPercentAtMaxStrength = v)" />
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    <MudGrid>
+        <MudItem xs="12" md="4">
+            <DoorCard Title="Wooden doors" Door="_edit.WoodenDoors" StrengthAffectsChance="_edit.Strength.AffectsOpenChance" Changed="MarkDirty" />
+        </MudItem>
+        <MudItem xs="12" md="4">
+            <DoorCard Title="Metal doors" Door="_edit.MetalDoors" StrengthAffectsChance="_edit.Strength.AffectsOpenChance" Changed="MarkDirty" />
+        </MudItem>
+        <MudItem xs="12" md="4">
+            <DoorCard Title="Marked room doors" Door="_edit.MarkedRoomDoors" StrengthAffectsChance="_edit.Strength.AffectsOpenChance" Changed="MarkDirty" />
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Class="pa-4 mt-4" Elevation="1">
+        <MudTextField T="string" Value="KeyIds" ValueChanged="SetKeyIds" Lines="7" Variant="Variant.Outlined"
+                      Label="Marked room key IDs" HelperText="One per line. Doors opened by these keys use the marked room settings" />
+    </MudPaper>
+
+    <MudText Typo="Typo.caption" Class="mud-text-secondary mt-4">
+        Saved to @Store.FilePath. Also editable under Configs → Mod configs → ThisIsSparta.
+    </MudText>
+</MudContainer>
+
+@code {
+    private KickConfig _edit = new();
+    private bool _dirty;
+    private bool _saving;
+
+    private string KeyIds => string.Join("\n", _edit.MarkedRoomKeyIds);
+
+    protected override void OnInitialized() => _edit = Store.Config.Clone();
+
+    private void MarkDirty() => _dirty = true;
+
+    private void Set(Action change)
+    {
+        change();
+        _dirty = true;
+    }
+
+    private void SetKeyIds(string? text) => Set(() => _edit.MarkedRoomKeyIds =
+        (text ?? "").Split((char[])['\r', '\n', ',', ' '], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Distinct().ToList());
+
+    private void Reload()
+    {
+        _edit = Store.Config.Clone();
+        _dirty = false;
+        Snackbar.Add("Loaded the live settings", Severity.Normal);
+    }
+
+    private void ResetToDefaults()
+    {
+        _edit = new KickConfig();
+        _dirty = true;
+        Snackbar.Add("Defaults loaded. Click Save & apply to keep them.", Severity.Info);
+    }
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        try
+        {
+            await Store.SaveAndApplyAsync(_edit.Clone(), CancellationToken.None);
+            _dirty = false;
+            Snackbar.Add("ThisIsSparta saved and applied", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Saving failed: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+}

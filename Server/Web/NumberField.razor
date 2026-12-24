@@ -1,0 +1,18 @@
+@namespace ThisIsSparta.Server.Web
+@typeparam T
+
+<MudNumericField T="T" Value="Value" ValueChanged="ValueChanged" Label="@Label" HelperText="@Help"
+                 Min="Min" Max="Max" Step="Step" Format="@Format" Variant="Variant.Outlined"
+                 Adornment="@(Unit == "" ? Adornment.None : Adornment.End)" AdornmentText="@Unit" Class="mb-3" />
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Help { get; set; } = "";
+    [Parameter] public string Unit { get; set; } = "";
+    [Parameter] public string Format { get; set; } = "0.###";
+    [Parameter, EditorRequired] public T Min { get; set; } = default!;
+    [Parameter, EditorRequired] public T Max { get; set; } = default!;
+    [Parameter, EditorRequired] public T Step { get; set; } = default!;
+    [Parameter] public T Value { get; set; } = default!;
+    [Parameter] public EventCallback<T> ValueChanged { get; set; }
+}

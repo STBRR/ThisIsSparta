@@ -1,0 +1,17 @@
+D:\Games\SPT\ModSource\ThisIsSparta\Server\bin\Release\net10.0\ThisIsSparta.Server.deps.json
+D:\Games\SPT\ModSource\ThisIsSparta\Server\bin\Release\net10.0\ThisIsSparta.Server.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Server\bin\Release\net10.0\ThisIsSparta.Server.pdb
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.csproj.AssemblyReference.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.GeneratedMSBuildEditorConfig.editorconfig
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.AssemblyInfoInputs.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.AssemblyInfo.cs
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.csproj.CoreCompileInputs.cache
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\refint\ThisIsSparta.Server.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ThisIsSparta.Server.pdb
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ref\ThisIsSparta.Server.dll
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\EmbeddedAttribute.cs
+D:\Games\SPT\ModSource\ThisIsSparta\Server\obj\Release\net10.0\ValidatableTypeAttribute.cs
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Server\ThisIsSparta.Server.deps.json
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Server\ThisIsSparta.Server.dll
+C:\Users\Liam\.claude\jobs\cbfde247\tmp\ThisIsSparta-Server\ThisIsSparta.Server.pdb
