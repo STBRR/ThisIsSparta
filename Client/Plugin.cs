@@ -6,6 +6,7 @@ namespace ThisIsSparta.Client;
 
 [BepInPlugin("com.socat.sparta", "ThisIsSparta", "1.0.0")]
 [BepInDependency("com.sptushonka.core", BepInDependency.DependencyFlags.HardDependency)]
+[BepInDependency(KickSync.FikaId, BepInDependency.DependencyFlags.SoftDependency)]
 public class Plugin : BasePlugin
 {
     internal static new ManualLogSource Log;
@@ -18,6 +19,7 @@ public class Plugin : BasePlugin
         new KickActionPatch().Enable();
         new KickResultPatch().Enable();
         AddComponent<KickSession>();
+        KickSync.Init();
 #if SELFTEST
         AddComponent<SelfTest>();
 #endif
