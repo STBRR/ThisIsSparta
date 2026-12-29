@@ -7,10 +7,12 @@
     <Core>..\..\..\BepInEx\core\</Core>
     <Interop>..\..\..\BepInEx\interop\</Interop>
     <Spt>..\..\..\BepInEx\plugins\sptushonka\</Spt>
+    <Fika>..\..\..\BepInEx\plugins\Fika\</Fika>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="$(Core)BepInEx.Core.dll;$(Core)BepInEx.Unity.IL2CPP.dll;$(Core)0Harmony.dll;$(Core)Il2CppInterop.Runtime.dll;$(Core)Il2CppInterop.Common.dll" Private="false" />
     <Reference Include="$(Spt)SPTushonka.Common.dll;$(Spt)SPTushonka.Reflection.dll" Private="false" />
+    <Reference Include="$(Fika)Fika.Core.dll" Private="false" />
     <Reference Include="$(Interop)*.dll" Private="false" />
   </ItemGroup>
 </Project>

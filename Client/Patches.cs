@@ -16,6 +16,7 @@ internal class GameStartedPatch : ModulePatch
     private static void Postfix()
     {
         Doors.Clear();
+        KickSync.Clear();
         _ = Settings.Refresh();
     }
 }
@@ -76,7 +77,7 @@ internal class KickResultPatch : ModulePatch
     {
         try
         {
-            if (KickSession.TakeResult(__instance, interactive, out var opens))
+            if (KickSession.TakeResult(__instance, interactive, out var opens) || KickSync.TakeResult(__instance, interactive, out opens))
             {
                 __instance.NextBreachResult = opens;
                 __instance.PlayerAnimatorSetKickSucceed(opens);

@@ -202,6 +202,7 @@ public class KickSession : MonoBehaviour
         _replaying = true;
         try
         {
+            KickSync.Send(_player, _door, _opens);
             menu._GetAvailableActions_b__5();
         }
         finally
