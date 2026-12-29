@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using BepInEx.Unity.IL2CPP;
 using EFT;
 using EFT.Interactive;
+#if FIKA
 using Fika.Core.Main.Utils;
 using Fika.Core.Modding;
 using Fika.Core.Modding.Events;
 using Fika.Core.Networking.LiteNetLib;
 using Fika.Core.Networking.LiteNetLib.Utils;
+#endif
 
 namespace ThisIsSparta.Client;
 
@@ -61,6 +63,7 @@ internal static class KickSync
     }
 }
 
+#if FIKA
 internal static class FikaNetwork
 {
     internal static void Init() =>
@@ -99,3 +102,14 @@ internal struct KickPacket : INetSerializable
         Opens = reader.GetBool();
     }
 }
+#else
+/// <summary>For a build without Fika.Core.dll, which doesn't sync kicks.</summary>
+internal static class FikaNetwork
+{
+    internal static void Init() => Plugin.Log.LogWarning("This build doesn't sync kicks in Fika.");
+
+    internal static void Send(string profileId, string doorId, bool opens)
+    {
+    }
+}
+#endif

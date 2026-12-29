@@ -9,10 +9,19 @@
     <Spt>..\..\..\BepInEx\plugins\sptushonka\</Spt>
     <Fika>..\..\..\BepInEx\plugins\Fika\</Fika>
   </PropertyGroup>
+  <!-- Without Fika the mod still builds, but it doesn't sync kicks in co-op. -->
+  <PropertyGroup Condition="Exists('$(Fika)Fika.Core.dll')">
+    <DefineConstants>$(DefineConstants);FIKA</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(Fika)Fika.Core.dll')">
+    <Reference Include="$(Fika)Fika.Core.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="WarnWithoutFika" BeforeTargets="Build" Condition="!Exists('$(Fika)Fika.Core.dll')">
+    <Warning Text="$(Fika)Fika.Core.dll was not found, so this build won't sync kicks in co-op. Don't release it." />
+  </Target>
   <ItemGroup>
     <Reference Include="$(Core)BepInEx.Core.dll;$(Core)BepInEx.Unity.IL2CPP.dll;$(Core)0Harmony.dll;$(Core)Il2CppInterop.Runtime.dll;$(Core)Il2CppInterop.Common.dll" Private="false" />
     <Reference Include="$(Spt)SPTushonka.Common.dll;$(Spt)SPTushonka.Reflection.dll" Private="false" />
-    <Reference Include="$(Fika)Fika.Core.dll" Private="false" />
     <Reference Include="$(Interop)*.dll" Private="false" />
   </ItemGroup>
 </Project>
